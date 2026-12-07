@@ -105,6 +105,8 @@ svg { width: 1em; height: 1em; flex: none; }
 .topbar__links { display: flex; gap: 22px; }
 .topbar__links a { display: inline-flex; align-items: center; gap: 7px; color: #F4E7C0; }
 .topbar__links a:hover { color: #fff; }
+.topbar__social { display: inline-flex; gap: 12px; }
+.topbar__social svg { width: 16px; height: 16px; }
 
 /* ---------- Header ---------- */
 .header {
@@ -479,6 +481,10 @@ svg { width: 1em; height: 1em; flex: none; }
 .brand--footer .brand__text strong { color: #fff; white-space: normal; }
 .brand--footer .brand__text small { color: var(--gold-soft); }
 .footer__about { margin: 16px 0 0; font-size: 15px; max-width: 360px; }
+.footer__social { display: flex; gap: 10px; margin-top: 18px; }
+.footer__social a { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(201,162,39,.45); color: var(--gold-soft); transition: background .2s, color .2s; }
+.footer .footer__social a:hover { background: var(--gold-soft); color: var(--green-ink); }
+.footer__social svg { width: 18px; height: 18px; }
 .footer h4 { margin: 0 0 14px; font-family: var(--f-display); font-size: 22px; color: var(--gold-soft); }
 .footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .footer a:hover { color: #fff; }
