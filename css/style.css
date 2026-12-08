@@ -347,8 +347,8 @@ svg { width: 1em; height: 1em; flex: none; }
 }
 .qrcard__head span { display: block; font-size: 26px; color: var(--green-ink); }
 .qrcard__head small { color: var(--saffron-deep); font-weight: 600; letter-spacing: .06em; }
-.qrcard__qr { margin: 18px auto; width: min(100%, 250px); padding: 12px; background: #fff; border-radius: 16px; box-shadow: var(--shadow-sm); border: 1px solid var(--line); }
-.qrcard__qr img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.qrcard__qr { margin: 18px auto; width: min(100%, 320px); padding: 4px; background: #fff; border-radius: 12px; box-shadow: var(--shadow-sm); border: 1px solid var(--line); }
+.qrcard__qr img { width: 100%; height: auto; aspect-ratio: 1; image-rendering: crisp-edges; }
 .qrcard__meta { margin: 0; text-align: left; border-top: 1px dashed var(--line); padding-top: 14px; }
 .qrcard__meta div { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 6px 0; flex-wrap: wrap; }
 .qrcard__meta dt { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
@@ -360,6 +360,8 @@ svg { width: 1em; height: 1em; flex: none; }
   border: 1px solid var(--green); background: #fff; color: var(--green); font-size: 13px; font-weight: 600;
 }
 .copy:hover { background: var(--green); color: #fff; }
+.qrcard__save { margin-top: -4px; }
+.qrcard__hint { margin: 10px 0 14px; font-size: 13px; color: var(--muted); line-height: 1.4; }
 .qrcard__wa {
   display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 12px 14px; border-radius: 12px;
   background: #E8F5E9; color: var(--green-deep); font-size: 14px; text-align: left; line-height: 1.35;
@@ -387,6 +389,32 @@ svg { width: 1em; height: 1em; flex: none; }
 .trust__num { font-family: var(--f-display); font-size: 44px; font-weight: 700; color: var(--gold); line-height: 1; }
 .trust__item h3 { margin: 10px 0 6px; font-family: var(--f-display); font-size: 25px; color: var(--green-ink); }
 .trust__item p { margin: 0; color: var(--muted); font-size: 16px; }
+
+/* Team */
+.team { background: var(--cream-2); }
+.team__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.member {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 32px 24px 26px; border-radius: var(--radius); background: #fff; border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm); transition: transform .3s, border-color .3s;
+}
+.member:hover { transform: translateY(-4px); border-color: var(--saffron); }
+.member__avatar {
+  width: 78px; height: 78px; display: grid; place-items: center; border-radius: 50%;
+  background: var(--green); color: #fff; font-family: var(--f-display); font-size: 28px; font-weight: 700;
+  border: 3px solid var(--gold-soft); margin-bottom: 14px;
+}
+.member h3 { margin: 0; font-family: var(--f-display); font-size: 26px; color: var(--green-ink); line-height: 1.15; }
+.member__role { margin: 4px 0 14px; color: var(--saffron-deep); font-weight: 600; letter-spacing: .04em; }
+.member__role span { font-family: var(--f-hindi); font-weight: 400; color: var(--muted); margin-left: 4px; }
+.member__addr { display: flex; gap: 6px; align-items: flex-start; justify-content: center; margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+.member__addr svg, .member__tel svg { width: 16px; height: 16px; flex: none; margin-top: 3px; color: var(--green); }
+.member__tel {
+  margin-top: auto; display: inline-flex; gap: 8px; align-items: center; padding: 8px 16px; border-radius: 999px;
+  border: 1px solid var(--line); color: var(--green-ink); font-weight: 600; text-decoration: none;
+}
+.member__tel svg { margin-top: 0; }
+.member__tel:hover { border-color: var(--saffron); color: var(--saffron-deep); }
 
 /* Gallery */
 .gallery { background: #fff; }
@@ -561,6 +589,7 @@ svg { width: 1em; height: 1em; flex: none; }
   .about__photo { max-width: 520px; margin-inline: auto; width: calc(100% - 22px); }
   .qrcard { max-width: 440px; margin-inline: auto; width: 100%; }
   .trust__grid { grid-template-columns: 1fr; }
+  .team__grid { grid-template-columns: 1fr; max-width: 440px; margin-inline: auto; }
   .trust__item { padding: 28px 24px; }
   .trust__item + .trust__item { border-left: 0; border-top: 1px solid var(--line); }
   .contact__map { min-height: 320px; }

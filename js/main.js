@@ -1,6 +1,8 @@
 (() => {
   const UPI_ID = "saart81262448@barodampay";
-  const PAYEE = "SAARTHI FOUNDATION TRUST";
+  // Exact signed payload from the Bank of Baroda merchant QR. UPI apps reject unsigned
+  // links to merchant VPAs, and editing any field (e.g. adding am=) breaks the signature.
+  const UPI_LINK = "upi://pay?pa=saart81262448@barodampay&pn=SAARTHI%20FAUNDATION%20TRUST&mc=&tn=Verified%20Merchant&am=&cu=INR&url=&mode=02&orgid=159012&mid=&msid=&mtid=&sign=MEYCIQCvle7COpFXG5HjEW+871Y4Cxx0ohAAAhxGtAV+HD2mVgIhAM+O9VgJX9tXISK5kuTAxzXzqBsUao2kb11q1RMbOCfQ";
   const WHATSAPP = "919557000381";
 
   const $ = (s, el = document) => el.querySelector(s);
@@ -73,9 +75,7 @@
   function updatePay() {
     const amt = currentAmount();
     const purpose = currentPurpose();
-    const params = new URLSearchParams({ pa: UPI_ID, pn: PAYEE, cu: "INR", tn: `Gau Seva - ${purpose}` });
-    if (amt > 0) params.set("am", String(amt));
-    payBtn.href = "upi://pay?" + params.toString().replace(/\+/g, "%20");
+    payBtn.href = UPI_LINK;
     payAmt.textContent = amt > 0 ? fmt(amt) : "";
     receipt.href = `https://wa.me/${WHATSAPP}?text=` + encodeURIComponent(
       `Jai Gau Mata 🙏\nI have donated ${amt > 0 ? fmt(amt) : ""} for ${purpose} to Madhu Gangeshwar Gaudham. Sharing the payment screenshot.`
@@ -95,8 +95,10 @@
     if (!isMobile) {
       e.preventDefault();
       $(".qrcard").scrollIntoView({ behavior: "smooth", block: "center" });
-      showToast("Scan the QR code with any UPI app on your phone");
+      showToast(`Scan the QR with any UPI app and enter ${fmt(currentAmount())}`);
+      return;
     }
+    showToast(`Enter ${fmt(currentAmount())} in your UPI app to complete the donation`);
   });
   updatePay();
 
