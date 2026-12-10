@@ -207,26 +207,26 @@
             <div class="card__icon">🌾</div>
             <h3>Chara Daan <span lang="hi">चारा दान</span></h3>
             <p>Dry fodder, green grass, chokar and gur — the daily meal that keeps every cow healthy and strong.</p>
-            <button class="card__link" data-purpose="Chara Daan" data-amount="501">Offer Chara Daan <svg><use href="#i-arrow"/></svg></button>
+            <button class="card__link" data-purpose="Chara Daan">Offer Chara Daan <svg><use href="#i-arrow"/></svg></button>
           </article>
           <article class="card reveal">
             <div class="card__icon">💊</div>
             <h3>Dawai Daan <span lang="hi">दवाई दान</span></h3>
             <p>Veterinary visits, medicines, wound care and vaccinations for sick, injured and elderly cows.</p>
-            <button class="card__link" data-purpose="Dawai Daan" data-amount="1100">Offer Dawai Daan <svg><use href="#i-arrow"/></svg></button>
+            <button class="card__link" data-purpose="Dawai Daan">Offer Dawai Daan <svg><use href="#i-arrow"/></svg></button>
           </article>
           <article class="card card--featured reveal">
             <span class="card__tag">Most needed</span>
             <div class="card__icon">🏠</div>
             <h3>Gaushala Nirman <span lang="hi">गौशाला निर्माण</span></h3>
             <p>Help build and repair sheds, water troughs and flooring so the herd stays dry through monsoon and winter.</p>
-            <button class="card__link" data-purpose="Gaushala Nirman" data-amount="5100">Support Construction <svg><use href="#i-arrow"/></svg></button>
+            <button class="card__link" data-purpose="Gaushala Nirman">Support Construction <svg><use href="#i-arrow"/></svg></button>
           </article>
           <article class="card reveal">
             <div class="card__icon">🙏</div>
             <h3>Gau Gras Seva <span lang="hi">गौ ग्रास</span></h3>
             <p>Feed the herd in the name of a loved one — on a birthday, anniversary, punyatithi or festival.</p>
-            <button class="card__link" data-purpose="Gau Gras Seva" data-amount="251">Offer Gau Gras <svg><use href="#i-arrow"/></svg></button>
+            <button class="card__link" data-purpose="Gau Gras Seva">Offer Gau Gras <svg><use href="#i-arrow"/></svg></button>
           </article>
         </div>
       </div>
@@ -243,7 +243,7 @@
 
           <form class="donor" id="donorForm" autocomplete="off">
             <fieldset>
-              <legend>1. Choose a Seva</legend>
+              <legend>Choose a Seva</legend>
               <div class="chips" id="purposeChips">
                 <label><input type="radio" name="purpose" value="Chara Daan" checked><span>Chara Daan</span></label>
                 <label><input type="radio" name="purpose" value="Dawai Daan"><span>Dawai Daan</span></label>
@@ -251,25 +251,10 @@
                 <label><input type="radio" name="purpose" value="Gau Gras Seva"><span>Gau Gras</span></label>
               </div>
             </fieldset>
-            <fieldset>
-              <legend>2. Choose an amount</legend>
-              <div class="chips chips--amount" id="amountChips">
-                <label><input type="radio" name="amount" value="251"><span>₹251</span></label>
-                <label><input type="radio" name="amount" value="501" checked><span>₹501</span></label>
-                <label><input type="radio" name="amount" value="1100"><span>₹1,100</span></label>
-                <label><input type="radio" name="amount" value="2100"><span>₹2,100</span></label>
-                <label><input type="radio" name="amount" value="5100"><span>₹5,100</span></label>
-                <label><input type="radio" name="amount" value="11000"><span>₹11,000</span></label>
-              </div>
-              <div class="custom-amt">
-                <span>₹</span>
-                <input type="number" id="customAmount" inputmode="numeric" min="1" placeholder="Or enter your own amount" aria-label="Custom amount in rupees">
-              </div>
-            </fieldset>
             <a href="#" class="btn btn--saffron btn--lg btn--block" id="upiPay">
-              Pay <span id="payAmt">₹501</span> with UPI app <svg><use href="#i-arrow"/></svg>
+              Donate with UPI app <svg><use href="#i-arrow"/></svg>
             </a>
-            <p class="donor__note">Opens Google Pay, PhonePe, Paytm, BHIM or your bank app on mobile. Enter the amount in the app before paying. On a computer, scan the QR code instead.</p>
+            <p class="donor__note">Opens Google Pay, PhonePe, Paytm, BHIM or your bank app on mobile, where you can enter any amount you wish to offer. On a computer, scan the QR code instead.</p>
           </form>
         </div>
 

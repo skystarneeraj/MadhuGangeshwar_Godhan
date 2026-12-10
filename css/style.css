@@ -326,16 +326,6 @@ svg { width: 1em; height: 1em; flex: none; }
 .chips label:hover span { border-color: var(--gold-soft); }
 .chips input:checked + span { background: var(--gold); border-color: var(--gold); color: var(--green-ink); font-weight: 700; box-shadow: 0 6px 18px -8px rgba(201,162,39,.9); }
 .chips input:focus-visible + span { outline: 3px solid var(--saffron); outline-offset: 2px; }
-.chips--amount { display: grid; grid-template-columns: repeat(6, 1fr); }
-.chips--amount span { width: 100%; text-align: center; padding-inline: 6px; }
-.custom-amt {
-  display: flex; align-items: center; gap: 8px; margin-top: 12px;
-  padding: 0 16px; border-radius: 14px; border: 1.5px solid rgba(230,205,122,.45); background: rgba(255,255,255,.06);
-}
-.custom-amt span { color: var(--gold-soft); font-weight: 700; font-size: 18px; }
-.custom-amt input { flex: 1; min-width: 0; background: none; border: 0; color: #fff; font: inherit; padding: 13px 0; outline: none; }
-.custom-amt input::placeholder { color: rgba(255,248,231,.5); }
-.custom-amt:focus-within { border-color: var(--gold); }
 .donor__note { font-size: 14px; color: rgba(255,248,231,.65); margin: 12px 0 0; }
 
 .qrcard {
@@ -613,7 +603,6 @@ svg { width: 1em; height: 1em; flex: none; }
   .pillar { padding: 14px 6px; }
   .pillar strong { font-size: 18px; }
   .seva__grid { grid-template-columns: 1fr; }
-  .chips--amount { grid-template-columns: repeat(3, 1fr); }
   .occ__grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .gallery__grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 170px; gap: 12px; }
   .g-item--wide, .g-item--tall { grid-column: span 2; grid-row: span 1; }

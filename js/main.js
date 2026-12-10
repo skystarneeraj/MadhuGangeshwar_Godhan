@@ -55,59 +55,33 @@
     revealObserver.observe(el);
   });
 
-  // Donation builder
+  // Donation: the donor enters the amount in their UPI app
   const form = $("#donorForm");
-  const custom = $("#customAmount");
   const payBtn = $("#upiPay");
-  const payAmt = $("#payAmt");
   const receipt = $("#receiptLink");
-  const fmt = (n) => "₹" + Number(n).toLocaleString("en-IN");
 
-  function currentAmount() {
-    const c = parseInt(custom.value, 10);
-    if (c > 0) return c;
-    const r = $('input[name="amount"]:checked', form);
-    return r ? parseInt(r.value, 10) : 0;
-  }
-  function currentPurpose() {
-    return $('input[name="purpose"]:checked', form).value;
-  }
   function updatePay() {
-    const amt = currentAmount();
-    const purpose = currentPurpose();
+    const purpose = $('input[name="purpose"]:checked', form).value;
     payBtn.href = UPI_LINK;
-    payAmt.textContent = amt > 0 ? fmt(amt) : "";
     receipt.href = `https://wa.me/${WHATSAPP}?text=` + encodeURIComponent(
-      `Jai Gau Mata 🙏\nI have donated ${amt > 0 ? fmt(amt) : ""} for ${purpose} to Madhu Gangeshwar Gaudham. Sharing the payment screenshot.`
+      `Jai Gau Mata 🙏\nI have donated for ${purpose} to Madhu Gangeshwar Gaudham. Sharing the payment screenshot.`
     );
   }
-  form.addEventListener("change", (e) => {
-    if (e.target.name === "amount") custom.value = "";
-    updatePay();
-  });
-  custom.addEventListener("input", () => {
-    if (custom.value) $$('input[name="amount"]', form).forEach((r) => (r.checked = false));
-    updatePay();
-  });
+  form.addEventListener("change", updatePay);
   payBtn.addEventListener("click", (e) => {
-    if (currentAmount() <= 0) { e.preventDefault(); custom.focus(); showToast("Please choose an amount"); return; }
     const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
     if (!isMobile) {
       e.preventDefault();
       $(".qrcard").scrollIntoView({ behavior: "smooth", block: "center" });
-      showToast(`Scan the QR with any UPI app and enter ${fmt(currentAmount())}`);
-      return;
+      showToast("Scan the QR with any UPI app to donate");
     }
-    showToast(`Enter ${fmt(currentAmount())} in your UPI app to complete the donation`);
   });
   updatePay();
 
   // Seva card shortcuts -> preselect in donate form
   $$(".card__link").forEach((btn) => btn.addEventListener("click", () => {
     const p = $(`input[name="purpose"][value="${btn.dataset.purpose}"]`, form);
-    const a = $(`input[name="amount"][value="${btn.dataset.amount}"]`, form);
     if (p) p.checked = true;
-    if (a) { a.checked = true; custom.value = ""; }
     updatePay();
     $("#donate").scrollIntoView({ behavior: "smooth" });
   }));
