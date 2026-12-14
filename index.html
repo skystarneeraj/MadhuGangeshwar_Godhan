@@ -239,7 +239,7 @@
         <div class="donate__copy reveal">
           <p class="eyebrow eyebrow--gold">Daan · दान</p>
           <h2 class="title title--light">Your offering feeds, heals and shelters Gau Mata</h2>
-          <p class="donate__lead">Donations go directly to <strong>Saarthi Foundation Trust</strong> through UPI. No middlemen, no platform fees.</p>
+          <p class="donate__lead">Donations go directly to <strong>Saarthi Foundation Trust</strong> through UPI or bank transfer. No middlemen, no platform fees.</p>
 
           <form class="donor" id="donorForm" autocomplete="off">
             <fieldset>
@@ -251,11 +251,32 @@
                 <label><input type="radio" name="purpose" value="Gau Gras Seva"><span>Gau Gras</span></label>
               </div>
             </fieldset>
-            <a href="#" class="btn btn--saffron btn--lg btn--block" id="upiPay">
-              Donate with UPI app <svg><use href="#i-arrow"/></svg>
-            </a>
-            <p class="donor__note">Opens Google Pay, PhonePe, Paytm, BHIM or your bank app on mobile, where you can enter any amount you wish to offer. On a computer, scan the QR code instead.</p>
           </form>
+
+          <!-- Bank details -->
+          <div class="bank">
+            <h3 class="bank__title">Bank Transfer (NEFT / IMPS / RTGS)</h3>
+            <dl class="bank__list">
+              <div><dt>Account Name</dt><dd>SAARTHI FOUNDATION TRUST</dd></div>
+              <div><dt>Bank Name</dt><dd>Bank of Baroda</dd></div>
+              <div>
+                <dt>Account No.</dt>
+                <dd class="upi">
+                  <code>85440200001448</code>
+                  <button type="button" class="copy" data-copy="85440200001448" data-label="Account number" aria-label="Copy account number"><svg><use href="#i-copy"/></svg><span>Copy</span></button>
+                </dd>
+              </div>
+              <div>
+                <dt>IFSC Code</dt>
+                <dd class="upi">
+                  <code>BARB0DBROOR</code>
+                  <button type="button" class="copy" data-copy="BARB0DBROOR" data-label="IFSC code" aria-label="Copy IFSC code"><svg><use href="#i-copy"/></svg><span>Copy</span></button>
+                </dd>
+              </div>
+              <div><dt>Branch</dt><dd>Roorkee, Haridwar</dd></div>
+            </dl>
+          </div>
+          <p class="donor__note">Prefer UPI? Scan the QR code with Google Pay, PhonePe, Paytm, BHIM or your bank app.</p>
         </div>
 
         <aside class="qrcard reveal" aria-label="UPI QR code">
@@ -275,7 +296,7 @@
               <dt>UPI ID</dt>
               <dd class="upi">
                 <code id="upiId">saart81262448@barodampay</code>
-                <button type="button" class="copy" id="copyUpi" aria-label="Copy UPI ID"><svg><use href="#i-copy"/></svg><span>Copy</span></button>
+                <button type="button" class="copy" id="copyUpi" data-copy="saart81262448@barodampay" data-label="UPI ID" aria-label="Copy UPI ID"><svg><use href="#i-copy"/></svg><span>Copy</span></button>
               </dd>
             </div>
           </dl>

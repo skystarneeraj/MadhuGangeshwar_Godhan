@@ -1,8 +1,4 @@
 (() => {
-  const UPI_ID = "saart81262448@barodampay";
-  // Exact signed payload from the Bank of Baroda merchant QR. UPI apps reject unsigned
-  // links to merchant VPAs, and editing any field (e.g. adding am=) breaks the signature.
-  const UPI_LINK = "upi://pay?pa=saart81262448@barodampay&pn=SAARTHI%20FAUNDATION%20TRUST&mc=&tn=Verified%20Merchant&am=&cu=INR&url=&mode=02&orgid=159012&mid=&msid=&mtid=&sign=MEYCIQCvle7COpFXG5HjEW+871Y4Cxx0ohAAAhxGtAV+HD2mVgIhAM+O9VgJX9tXISK5kuTAxzXzqBsUao2kb11q1RMbOCfQ";
   const WHATSAPP = "919557000381";
 
   const $ = (s, el = document) => el.querySelector(s);
@@ -55,27 +51,17 @@
     revealObserver.observe(el);
   });
 
-  // Donation: the donor enters the amount in their UPI app
+  // Donation: QR scan or bank transfer; the chosen seva goes into the WhatsApp receipt message
   const form = $("#donorForm");
-  const payBtn = $("#upiPay");
   const receipt = $("#receiptLink");
 
   function updatePay() {
     const purpose = $('input[name="purpose"]:checked', form).value;
-    payBtn.href = UPI_LINK;
     receipt.href = `https://wa.me/${WHATSAPP}?text=` + encodeURIComponent(
       `Jai Gau Mata 🙏\nI have donated for ${purpose} to Madhu Gangeshwar Gaudham. Sharing the payment screenshot.`
     );
   }
   form.addEventListener("change", updatePay);
-  payBtn.addEventListener("click", (e) => {
-    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-    if (!isMobile) {
-      e.preventDefault();
-      $(".qrcard").scrollIntoView({ behavior: "smooth", block: "center" });
-      showToast("Scan the QR with any UPI app to donate");
-    }
-  });
   updatePay();
 
   // Seva card shortcuts -> preselect in donate form
@@ -86,17 +72,18 @@
     $("#donate").scrollIntoView({ behavior: "smooth" });
   }));
 
-  // Copy UPI ID
-  $("#copyUpi").addEventListener("click", async () => {
+  // Copy UPI ID / bank details
+  $$("button[data-copy]").forEach((btn) => btn.addEventListener("click", async () => {
+    const text = btn.dataset.copy;
     try {
-      await navigator.clipboard.writeText(UPI_ID);
+      await navigator.clipboard.writeText(text);
     } catch {
       const t = document.createElement("textarea");
-      t.value = UPI_ID; document.body.appendChild(t); t.select();
+      t.value = text; document.body.appendChild(t); t.select();
       document.execCommand("copy"); t.remove();
     }
-    showToast("UPI ID copied ✓");
-  });
+    showToast(`${btn.dataset.label} copied ✓`);
+  }));
 
   // Volunteer form -> WhatsApp
   $("#volunteerForm").addEventListener("submit", (e) => {
